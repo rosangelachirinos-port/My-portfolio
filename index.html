@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portafolio Estratégico SMM | Mercado Premium</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <style>
+        body {
+            background-color: #fafaf9; 
+            color: #1e293b; 
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+        
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 350px;
+            max-height: 400px;
+        }
+
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 400px;
+            }
+        }
+
+        .tab-btn {
+            transition: all 0.3s ease;
+        }
+        .tab-btn.active {
+            background-color: #1e293b;
+            color: #ffffff;
+            border-left: 4px solid #d97706; 
+        }
+        .tab-btn:not(.active):hover {
+            background-color: #f5f5f4;
+            border-left: 4px solid #cbd5e1;
+        }
+
+        .fade-in {
+            animation: fadeIn 0.5s ease-in-out forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .case-image {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body class="antialiased min-h-screen flex flex-col">
+
+    <nav class="w-full bg-white shadow-sm sticky top-0 z-50">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+            <div class="text-xl font-bold tracking-widest text-slate-800 uppercase">SMM <span class="text-amber-600">Premium</span></div>
+            <div class="space-x-6 text-sm font-semibold text-slate-600 hidden md:block">
+                <a href="#intro" class="hover:text-amber-600 transition">Visión</a>
+                <a href="#casos" class="hover:text-amber-600 transition">Casos de Éxito</a>
+                <a href="#competencias" class="hover:text-amber-600 transition">Competencias</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="flex-grow">
+        
+        <section id="intro" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-20 md:py-32 flex flex-col items-center text-center">
+            <span class="text-amber-600 text-4xl mb-6">✦</span>
+            <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight text-slate-900 mb-6">
+                Gestión Estratégica en Redes Sociales
+            </h1>
+            <p class="text-xl md:text-2xl text-slate-600 max-w-3xl leading-relaxed mb-10">
+                Diseño visual y segmentación orientada a objetivos comerciales, con un enfoque especializado en el mercado de <strong class="text-slate-900 font-bold">lujo, alto patrimonio (HNW) y salud de élite</strong>.
+            </p>
+            <p class="text-md text-slate-500 max-w-2xl bg-white p-6 rounded-lg shadow-sm border border-slate-100">
+                Esta plataforma interactiva presenta casos de éxito seleccionados que demuestran versatilidad estratégica. Explore las secciones a continuación para descubrir cómo transformamos la complejidad operativa en mensajes que venden servicios y productos de manera orgánica y estratégica.
+            </p>
+        </section>
+
+        <section id="casos" class="bg-slate-900 text-slate-100 py-20">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="mb-12 text-center md:text-left">
+                    <h2 class="text-3xl font-bold mb-4 text-white">Casos de Éxito y Estrategia</h2>
+                    <p class="text-slate-400 max-w-3xl">
+                        En esta sección, explorará interactivamente las estrategias aplicadas a diferentes marcas. Seleccione una marca en el panel izquierdo para revelar los retos, tácticas visuales y resultados específicos que demuestran la capacidad de adaptación a mercados exigentes.
+                    </p>
+                </div>
+
+                <div class="flex flex-col md:flex-row gap-8 bg-white text-slate-800 rounded-xl overflow-hidden shadow-2xl">
+                    
+                    <div class="md:w-1/4 bg-slate-50 border-r border-slate-200 flex flex-col p-4 space-y-2 overflow-y-auto max-h-[700px]" id="tab-container">
+                        <button onclick="loadCaseStudy('pasteur')" id="btn-pasteur" class="tab-btn active text-left px-6 py-4 rounded-md font-semibold text-sm uppercase tracking-wide">
+                            Clínica Pasteur
+                        </button>
+                        <button onclick="loadCaseStudy('plasticenter')" id="btn-plasticenter" class="tab-btn text-left px-6 py-4 rounded-md font-semibold text-sm uppercase tracking-wide">
+                            PlastiCenter
+                        </button>
+                        <button onclick="loadCaseStudy('vemos')" id="btn-vemos" class="tab-btn text-left px-6 py-4 rounded-md font-semibold text-sm uppercase tracking-wide">
+                            VemosTuAuto.cl
+                        </button>
+                        <button onclick="loadCaseStudy('gandhi')" id="btn-gandhi" class="tab-btn text-left px-6 py-4 rounded-md font-semibold text-sm uppercase tracking-wide">
+                            Librería Gandhi
+                        </button>
+                        <button onclick="loadCaseStudy('cleanup')" id="btn-cleanup" class="tab-btn text-left px-6 py-4 rounded-md font-semibold text-sm uppercase tracking-wide">
+                            Clean Up Car Wash
+                        </button>
+                        <button onclick="loadCaseStudy('rocca')" id="btn-rocca" class="tab-btn text-left px-6 py-4 rounded-md font-semibold text-sm uppercase tracking-wide">
+                            Rocca Truck Chile
+                        </button>
+                        <button onclick="loadCaseStudy('ayb')" id="btn-ayb" class="tab-btn text-left px-6 py-4 rounded-md font-semibold text-sm uppercase tracking-wide">
+                            A&B Cargo Services
+                        </button>
+                    </div>
+
+                    <div class="md:w-3/4 p-8 md:p-12 min-h-[500px] flex flex-col justify-center bg-white" id="content-display">
+                        </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="competencias" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+            <div class="mb-12 text-center">
+                <h2 class="text-3xl font-bold mb-4 text-slate-900">Resumen de Competencias Especializadas</h2>
+                <p class="text-slate-600 max-w-3xl mx-auto">
+                    El gráfico interactivo a continuación compara las habilidades de un Social Media Manager tradicional frente al enfoque de un Estratega de Lujo. Detalla nuestra comprensión de motivaciones de compra, estética de prestigio y redacción persuasiva. Interactúe con los puntos del gráfico para ver detalles específicos.
+                </p>
+            </div>
+
+            <div class="flex flex-col lg:flex-row items-center gap-12">
+                <div class="w-full lg:w-1/2">
+                    <div class="chart-container">
+                        <canvas id="competenciesChart"></canvas>
+                    </div>
+                </div>
+                
+                <div class="w-full lg:w-1/2 space-y-6">
+                    <div class="bg-white p-6 rounded-lg shadow-sm border-l-4 border-amber-500 hover:shadow-md transition">
+                        <h3 class="font-bold text-lg mb-2 flex items-center gap-2"><span class="text-amber-600 text-xl">💎</span> Marketing de Lujo y Élite</h3>
+                        <p class="text-slate-600 text-sm">Comprensión profunda de las expectativas y motivaciones de compra de los públicos más exigentes (HNW).</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-sm border-l-4 border-slate-800 hover:shadow-md transition">
+                        <h3 class="font-bold text-lg mb-2 flex items-center gap-2"><span class="text-slate-800 text-xl">🎨</span> Diseño Visual de Alto Nivel</h3>
+                        <p class="text-slate-600 text-sm">Creación de piezas que respetan y elevan los códigos estéticos de marcas de prestigio y autoridad.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-sm border-l-4 border-amber-500 hover:shadow-md transition">
+                        <h3 class="font-bold text-lg mb-2 flex items-center gap-2"><span class="text-amber-600 text-xl">✍️</span> Copywriting de Confianza</h3>
+                        <p class="text-slate-600 text-sm">Narrativas enfocadas en vender "tiempo", "solución" y "paz mental", pilares fundamentales para el cliente premium.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-sm border-l-4 border-slate-800 hover:shadow-md transition">
+                        <h3 class="font-bold text-lg mb-2 flex items-center gap-2"><span class="text-slate-800 text-xl">🌐</span> Gestión Multicanal</h3>
+                        <p class="text-slate-600 text-sm">Estrategia coherente en 7 plataformas para maximizar la autoridad de marca sin perder la estética y la voz.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="bg-amber-600 text-white py-16 text-center px-4">
+            <h2 class="text-3xl font-bold mb-4">Listo para la Excelencia</h2>
+            <p class="text-lg mb-8 max-w-2xl mx-auto opacity-90">
+                Preparado para elevar la presencia digital de su organización al estándar de excelencia que sus clientes demandan.
+            </p>
+            <button class="bg-slate-900 text-white px-8 py-3 rounded-full font-bold uppercase tracking-wide hover:bg-slate-800 transition shadow-lg">
+                Iniciar Proyecto
+            </button>
+        </section>
+
+    </main>
+
+    <footer class="bg-slate-900 text-slate-400 py-8 text-center text-sm border-t border-slate-800">
+        <p>Portafolio Confidencial de Estrategia SMM - 2026</p>
+    </footer>
+
+    <script>
+        const portfolioData = {
+            pasteur: {
+                title: "CLÍNICA PASTEUR",
+                subtitle: "Salud Visual de Élite",
+                focus: "Comunicación Institucional en el sector de salud más exclusivo.",
+                icon: "👁️",
+                imageUrl: "Image (1) (1).jpg",
+                points: [
+                    "<strong>Segmentación de Clase Alta:</strong> Estrategia diseñada para pacientes del sector oriente, priorizando la sobriedad y prestigio.",
+                    "<strong>Autoridad Médica:</strong> Equilibrio entre cercanía humana y rigor científico.",
+                    "<strong>Estética de Higiene:</strong> Feed organizado que proyecta precisión y modernidad."
+                ]
+            },
+            plasticenter: {
+                title: "PLASTICENTER",
+                subtitle: "Estética artística de Alta Gama",
+                focus: "Narrativa visual sobre resultados y creatividad.",
+                icon: "🎨",
+                imageUrl: "Image (1) (3).jpg",
+                points: [
+                    "<strong>Aspiracionalidad:</strong> Contenido que motiva a través de resultados reales y versatilidad creativa.",
+                    "<strong>Comunidad Exigente:</strong> Atención personalizada a artistas que buscan materiales de resina para diferentes proyectos.",
+                    "<strong>Educación Premium:</strong> Uso de los productos."
+                ]
+            },
+            vemos: {
+                title: "VEMOSTUAUTO.CL",
+                subtitle: "Segmento Premium Automotriz",
+                focus: "Conversión y Autoridad en el Mercado de Lujo y Alta Gama.",
+                icon: "🏎️",
+                imageUrl: "IMG_8305.png",
+                points: [
+                    "<strong>Estrategia de Lujo:</strong> Feed tipo 'concierge automotriz' con fotografía de alta gama.",
+                    "<strong>Gestión de Audiencia:</strong> Comunidad de <strong>18,400 seguidores</strong> orgánicos.",
+                    "<strong>Conversión:</strong> Comunicación que transmite seguridad y discreción."
+                ]
+            },
+            gandhi: {
+                title: "LIBRERÍA GANDHI",
+                subtitle: "Segmento de Élite y Alta Exigencia",
+                focus: "Gestión de Marca para un Público de Alto Poder Adquisitivo.",
+                icon: "📚",
+                imageUrl: "IMG_8309.png",
+                points: [
+                    "<strong>Estrategia de Exclusividad:</strong> Comunicación para una clientela que valora la eficiencia absoluta.",
+                    "<strong>Gestión de Campañas:</strong> Precisión informativa en temporadas críticas escolares.",
+                    "<strong>Branding:</strong> Estética impecable que proyecta confianza institucional."
+                ]
+            },
+            cleanup: {
+                title: "CLEAN UP CAR WASH",
+                subtitle: "Car Wash Automotriz de Lujo",
+                focus: "Estética Exclusiva y 'White-Glove Service'.",
+                icon: "✨",
+                imageUrl: "cleanup.jpg",
+                points: [
+                    "<strong>Narrativa de Valor:</strong> Posicionamiento como centro de cuidado para vehículos de colección.",
+                    "<strong>Engagement:</strong> Reels que demuestran meticulosidad técnica.",
+                    "<strong>Confianza:</strong> Garantía visual del cuidado de activos de alto valor."
+                ]
+            },
+            rocca: {
+                title: "ROCCA TRUCK CHILE",
+                subtitle: "Sector Industrial y Logística",
+                focus: "B2B y Posicionamiento de Autoridad en carrocerías de vehículos comerciales.",
+                icon: "🚚",
+                imageUrl: "IMG_8306.png",
+                points: [
+                    "<strong>Estrategia:</strong> Transformación de un producto industrial en una marca visual sólida.",
+                    "<strong>Diseño Corporativo:</strong> Línea gráfica que comunica confiabilidad técnica.",
+                    "<strong>Autoridad B2B:</strong> Contenido enfocado en durabilidad para clientes empresariales."
+                ]
+            },
+            ayb: {
+                title: "A&B CARGO SERVICES",
+                subtitle: "Logística Internacional (Miami)",
+                focus: "Gestión de Activos Globales y Paz Mental.",
+                icon: "📦🚢✈️",
+                imageUrl: "Image (1) (2).jpg",
+                points: [
+                    "<strong>Geomarketing:</strong> Manejo de audiencia en el mercado estratégico de Miami.",
+                    "<strong>Seguridad:</strong> Eficiencia para clientes que requieren un servicio sin fricciones con aduana.",
+                    "<strong>Paz Mental:</strong> Comunicación diseñada para reducir la ansiedad logística."
+                ]
+            }
+        };
+
+        function loadCaseStudy(id) {
+            const buttons = document.querySelectorAll('.tab-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            document.getElementById('btn-' + id).classList.add('active');
+
+            const displayArea = document.getElementById('content-display');
+            const data = portfolioData[id];
+
+            let listHTML = data.points.map(point => `<li class="flex items-start mb-3"><span class="text-amber-500 mr-2 mt-1">✔</span> <span class="text-slate-600 text-sm md:text-base leading-relaxed">${point}</span></li>`).join('');
+
+            displayArea.innerHTML = `
+                <div class="fade-in grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+                    <div>
+                        <div class="flex items-center gap-4 mb-2">
+                            <span class="text-4xl">${data.icon}</span>
+                            <div>
+                                <p class="text-amber-600 font-bold tracking-wider text-xs uppercase">${data.subtitle}</p>
+                                <h3 class="text-2xl md:text-3xl font-extrabold text-slate-900">${data.title}</h3>
+                            </div>
+                        </div>
+                        <div class="mt-4 bg-slate-50 p-4 rounded-lg border-l-4 border-slate-800 mb-6">
+                            <p class="text-slate-800 font-semibold italic text-sm">"Enfoque: ${data.focus}"</p>
+                        </div>
+                        <ul class="mt-4">
+                            ${listHTML}
+                        </ul>
+                    </div>
+                    <div class="relative group">
+                        <img 
+                            src="${data.imageUrl}" 
+                            alt="Visual de ${data.title}" 
+                            class="case-image" 
+                            onerror="this.src='https://via.placeholder.com/800x600?text=Vista+Previa+Digital'"
+                        >
+                        <div class="absolute inset-0 bg-slate-900/10 group-hover:bg-transparent transition rounded-lg"></div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function initChart() {
+            const ctx = document.getElementById('competenciesChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'radar',
+                data: {
+                    labels: [
+                        'Estética Premium', 
+                        'Copywriting (Venta de Tiempo)', 
+                        'Gestión HNW (Lujo)', 
+                        'Multicanalidad (7 Redes)', 
+                        'Manejo de Crisis/Salud Élite',
+                        'Métricas B2C Tradicionales'
+                    ],
+                    datasets: [{
+                        label: 'Estratega de Lujo (Propuesta)',
+                        data: [95, 90, 95, 85, 90, 75],
+                        backgroundColor: 'rgba(217, 119, 6, 0.2)',
+                        borderColor: 'rgba(217, 119, 6, 1)',
+                        pointBackgroundColor: 'rgba(217, 119, 6, 1)',
+                        pointBorderColor: '#fff',
+                        pointHoverBackgroundColor: '#fff',
+                        pointHoverBorderColor: 'rgba(217, 119, 6, 1)'
+                    }, {
+                        label: 'SMM Estándar',
+                        data: [60, 50, 30, 70, 50, 90],
+                        backgroundColor: 'rgba(30, 41, 59, 0.2)',
+                        borderColor: 'rgba(30, 41, 59, 1)',
+                        pointBackgroundColor: 'rgba(30, 41, 59, 1)',
+                        pointBorderColor: '#fff',
+                        pointHoverBackgroundColor: '#fff',
+                        pointHoverBorderColor: 'rgba(30, 41, 59, 1)'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        r: {
+                            angleLines: { color: 'rgba(0, 0, 0, 0.1)' },
+                            grid: { color: 'rgba(0, 0, 0, 0.1)' },
+                            pointLabels: {
+                                font: { size: 12, family: "'Segoe UI', sans-serif" },
+                                color: '#1e293b'
+                            },
+                            ticks: {
+                                display: false,
+                                max: 100,
+                                min: 0
+                            }
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: {
+                                font: { family: "'Segoe UI', sans-serif" },
+                                color: '#1e293b'
+                            }
+                        },
+                        tooltip: {
+                            backgroundColor: 'rgba(30, 41, 59, 0.9)',
+                            titleFont: { size: 14 },
+                            bodyFont: { size: 13 },
+                            padding: 12,
+                            cornerRadius: 4,
+                            callbacks: {
+                                label: function(context) {
+                                    let label = context.dataset.label || '';
+                                    if (label) { label += ': '; }
+                                    if (context.parsed.r !== null) {
+                                        label += context.parsed.r + '% Dominio';
+                                    }
+                                    return label;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        window.onload = function() {
+            loadCaseStudy('pasteur');
+            initChart();
+        };
+    </script>
+</body>
+</html>
